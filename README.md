@@ -1,241 +1,380 @@
-# Electron File Manager
+# Modern File Manager (Electron + Go)
 
-A modern desktop file manager built with Electron, React, TypeScript, and Go backend.
+A modern desktop file manager built with Electron, React, TypeScript, and Go backend. This application showcases a production-ready file management interface with safety features, real-time updates, and preparation for AI integration.
 
 ## Features
 
-- **Modern UI**: Built with React, TypeScript, and Tailwind CSS
-- **File Operations**: Copy, cut, paste, rename, delete files and folders
-- **Safety Features**: Soft delete to trash with undo capability
-- **Search**: Fast file search with configurable depth
-- **View Modes**: List and grid view modes
-- **Security**: Sandboxed file access with path validation
-- **Activity Logging**: SQLite database for operation tracking
-- **Real-time Updates**: File system watching with fsnotify
-- **Cross-platform**: Windows, macOS, and Linux support
+### Core Functionality
+- 📁 **Browse & Navigate** - Explore folders with sidebar tree and breadcrumb navigation
+- ✨ **File Operations** - Move, rename, create folders, and soft delete with undo
+- 🔍 **Search** - Real-time file filtering and search
+- 📊 **Multiple Views** - Switch between list and grid views
+- ⌨️ **Keyboard Shortcuts** - Productivity shortcuts for common operations
+- 🗄️ **Activity Logging** - SQLite database tracks all file operations
+- ↩️ **Undo System** - Restore deleted files and reverse operations
+- 🔄 **Real-time Updates** - File system watching with fsnotify
 
-## Tech Stack
+### Safety Features
+- 🔒 **Sandboxed Access** - Restricts file operations to user-selected roots
+- 🗑️ **Soft Delete** - Files moved to .trash folder instead of permanent deletion
+- ✅ **Path Validation** - Prevents path traversal attacks and invalid operations
+- 👁️ **Preview Operations** - See changes before applying them
+- 🛡️ **Context Isolation** - Secure Electron preload with no Node.js access
 
-### Frontend
-- **Electron**: Desktop app framework
-- **React**: UI library
-- **TypeScript**: Type safety
-- **Vite**: Build tool and dev server
-- **Tailwind CSS**: Styling
-- **shadcn/ui**: UI components
-- **Zustand**: State management
+### UI/UX
+- 🎨 **Modern Interface** - Clean design with shadcn/ui components
+- 🌓 **Theme Support** - Light/dark mode toggle
+- 📱 **Responsive Layout** - Adapts to different window sizes
+- 🎯 **Multi-select** - Batch operations with Shift/Ctrl selection
+- 🎨 **Professional Styling** - Tailwind CSS with custom design system
 
-### Backend
-- **Go**: Backend API server
-- **Fiber**: Web framework
-- **SQLite**: Database for logs and preferences
-- **fsnotify**: File system watching
+### Architecture
+- ⚡ **Electron Frontend** - Cross-platform desktop app
+- 🐹 **Go Backend** - High-performance REST API server
+- 🗃️ **SQLite Database** - Persistent storage for logs and preferences
+- 🔄 **Real-time Sync** - File system watcher for live updates
 
-## Project Structure
-
-```
-demo-electron-filemanager/
-├── electron/           # Electron main process
-│   ├── main.ts        # Main process entry point
-│   └── preload.ts     # Preload script
-├── backend/           # Go backend
-│   ├── main.go       # Backend entry point
-│   ├── handlers/     # API handlers
-│   ├── services/     # Business logic
-│   │   ├── filesystem.go
-│   │   ├── database.go
-│   │   ├── trash.go
-│   │   └── watcher.go
-│   └── models/       # Data models
-├── src/              # React frontend
-│   ├── components/   # UI components
-│   ├── store/       # Zustand stores
-│   ├── lib/         # Utilities and API
-│   └── styles/      # CSS files
-└── dist/            # Built files
-```
-
-## Setup Instructions
-
-### Prerequisites
+## Prerequisites
 
 - **Node.js** 18+ and npm
-- **Go** 1.21+
-- **Git**
+- **Go** 1.21+ (optional - will use Node.js mock backend if not available)
+- **Platform Requirements:**
+  - Windows: Windows 10/11
+  - macOS: macOS 10.15+
+  - Linux: Modern distribution with desktop environment
 
-### Installation
+### Installation Instructions
 
-1. **Clone the repository**:
-   ```bash
-   cd /mnt/c/Work/MyProject/Senior-Project/demo-electron-filemanager
-   ```
+#### Windows
+```powershell
+# Install Node.js (if not already installed)
+winget install OpenJS.NodeJS
 
-2. **Install Node.js dependencies**:
-   ```bash
-   npm install
-   ```
+# Install Go (optional for full backend features)
+winget install GoLang.Go
 
-3. **Install Go dependencies**:
-   ```bash
-   cd backend
-   go mod tidy
-   cd ..
-   ```
+# Verify installations
+node --version
+npm --version
+go version  # Optional
+```
 
-### Development
+## Quick Start
 
-#### Option 1: Automatic Setup
 ```bash
-npm run dev
-```
-This script will:
-- Detect if Go is installed
-- Use Go backend if available, otherwise use Node.js mock backend
-- Start the Electron app automatically
+# 1. Clone the repository
+git clone https://github.com/FlukeSupakorn/demo-filemanager.git
+cd demo-electron-filemanager
 
-#### Option 2: Windows Batch File
-For Windows users, double-click:
+# 2. Install dependencies
+npm install
+
+# 3. Run the application
+npm run dev:easy
 ```
+
+That's it! The application will:
+- ✅ Automatically detect if Go is available
+- ✅ Use Go backend if available, otherwise Node.js mock backend
+- ✅ Start the Electron desktop application
+- ✅ Open with hot-reload enabled for development
+
+## Development
+
+### Available Scripts
+
+#### Automatic Development (Recommended)
+```bash
+npm run dev:easy
+```
+Automatically detects Go and starts appropriate backend + Electron app.
+
+#### Manual Development
+```bash
+# Option 1: With Go backend
+npm run dev
+
+# Option 2: With Node.js mock backend
+npm run dev:simple
+
+# Option 3: Step-by-step manual
+# Terminal 1 - Backend
+npm run dev:mock          # Node.js backend
+# OR
+cd backend && go run main.go  # Go backend
+
+# Terminal 2 - Frontend
+npm run dev:frontend
+```
+
+#### Windows Users
+```batch
+# Double-click to run
 start-dev.bat
 ```
 
-#### Option 3: Simple Concurrent Mode
+### Development Features
+- 🔄 **Hot Module Replacement** - Instant React updates
+- 🛠️ **TypeScript** - Full type safety and IntelliSense
+- 🎨 **Tailwind CSS** - Rapid styling with utility classes
+- 🔧 **ESLint/Prettier** - Code quality and formatting
+- 📱 **Responsive Design** - Works on all screen sizes
+
+## Building
+
+### Development Build
 ```bash
-npm run dev:simple
+npm run build:vite
 ```
-This uses concurrently to run mock backend + frontend together.
 
-#### Option 4: Manual Step-by-Step
+### Production Build
+```bash
+# Build everything
+npm run build
 
-1. **Start backend** (choose one):
-   ```bash
-   # Mock backend (always works)
-   npm run dev:mock
-   
-   # OR Go backend (requires Go installation)
-   cd backend && go mod tidy && go run main.go
-   ```
+# Individual builds
+npm run build:backend    # Go backend binary
+npm run build:electron   # Electron application
+```
 
-2. **Start frontend** (in another terminal):
-   ```bash
-   npm run dev:frontend
-   ```
+The built application will be in the `release/` directory.
 
-### Troubleshooting Development Issues
+## Architecture
 
-1. **"Go not found" message**: This is expected if Go isn't installed. The app will use the Node.js mock backend instead.
+### Frontend (Electron + React)
+```
+src/
+├── components/          # React UI components
+│   ├── ui/             # shadcn/ui components
+│   └── dialogs/        # Modal dialogs
+├── store/              # Zustand state management
+├── lib/                # Utilities and API client
+└── styles/             # CSS and styling
+```
 
-2. **Electron process not found**: 
-   - Make sure the mock backend is running first
-   - Try running `npm run dev:vite` directly
-   - Check that port 8080 is not in use by another service
+### Backend (Go)
+```
+backend/
+├── main.go             # HTTP server entry point
+├── handlers/           # REST API handlers
+├── services/           # Business logic
+│   ├── filesystem.go   # File operations
+│   ├── database.go     # SQLite operations
+│   ├── trash.go        # Trash management
+│   └── watcher.go      # File system watching
+└── models/             # Data structures
+```
 
-3. **Build errors**: 
-   - Delete `node_modules` and run `npm install`
-   - Make sure all dependencies are installed
-   - Try `npm run build:vite` first to check for compilation errors
-
-### Building
-
-1. **Build frontend**:
-   ```bash
-   npm run build:vite
-   ```
-
-2. **Build backend**:
-   ```bash
-   npm run build:backend
-   ```
-
-3. **Build Electron app**:
-   ```bash
-   npm run build:electron
-   ```
-
-4. **Build everything**:
-   ```bash
-   npm run build
-   ```
+### Electron Process
+```
+electron/
+├── main.js             # Main process
+└── preload.js          # Preload script (secure bridge)
+```
 
 ## API Endpoints
 
 ### File Operations
-- `GET /api/files?path=<path>` - List files in directory
-- `POST /api/files/create-folder` - Create new folder
-- `POST /api/files/copy` - Copy files
-- `POST /api/files/move` - Move files
-- `PUT /api/files/rename` - Rename file
-- `DELETE /api/files/delete?path=<path>` - Delete file (move to trash)
-- `GET /api/files/search?path=<path>&query=<query>` - Search files
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/files?path=<path>` | List directory contents |
+| POST | `/api/files/create-folder` | Create new folder |
+| POST | `/api/files/copy` | Copy files/folders |
+| POST | `/api/files/move` | Move files/folders |
+| PUT | `/api/files/rename` | Rename file/folder |
+| DELETE | `/api/files/delete?path=<path>` | Delete file/folder |
+| GET | `/api/files/search` | Search files |
 
-### Settings
-- `GET /api/settings` - Get user preferences
-- `PUT /api/settings` - Update user preferences
-
-### Activity Logs
-- `GET /api/logs?limit=<n>&offset=<n>` - Get activity logs
-
-## Security Features
-
-- **Path Validation**: All file paths are validated to prevent directory traversal
-- **Sandboxed Access**: Only user-selected directories are accessible
-- **Context Isolation**: Electron preload script with context isolation
-- **No Node Integration**: Renderer process runs without Node.js access
+### Settings & Logs
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/settings` | Get user preferences |
+| PUT | `/api/settings` | Update user preferences |
+| GET | `/api/logs` | Get activity logs |
 
 ## Keyboard Shortcuts
 
-- `Ctrl+A` / `Cmd+A` - Select all files
-- `Ctrl+C` / `Cmd+C` - Copy selected files
-- `Ctrl+X` / `Cmd+X` - Cut selected files
-- `Ctrl+V` / `Cmd+V` - Paste files
-- `Delete` - Move selected files to trash
-- `F5` - Refresh file list
-- `Ctrl+F` / `Cmd+F` - Focus search box
+| Shortcut | Action |
+|----------|--------|
+| `Delete` | Delete selected items |
+| `F2` | Rename selected item |
+| `Ctrl/Cmd + Z` | Undo last action |
+| `Ctrl/Cmd + A` | Select all items |
+| `Ctrl/Cmd + C` | Copy selected items |
+| `Ctrl/Cmd + X` | Cut selected items |
+| `Ctrl/Cmd + V` | Paste items |
+| `F5` | Refresh current directory |
+| `Ctrl/Cmd + F` | Focus search box |
+
+## Platform-Specific Features
+
+### Windows
+- Native file associations and context menu integration
+- Windows-style path handling (`C:\Users\...`)
+- System trash integration
+- Windows Explorer-like keyboard shortcuts
+
+### macOS
+- macOS-style navigation and shortcuts
+- Finder integration
+- System trash integration
+- Native look and feel
+
+### Linux
+- Desktop environment integration
+- System file manager compatibility
+- Native theming support
 
 ## Database Schema
 
-### activity_logs
-- `id` INTEGER PRIMARY KEY
-- `action` TEXT (create_folder, copy, move, delete, etc.)
-- `path` TEXT (file/folder path)
-- `timestamp` DATETIME
-- `metadata` TEXT (JSON metadata)
+### Activity Logs
+```sql
+CREATE TABLE activity_logs (
+    id INTEGER PRIMARY KEY,
+    action TEXT NOT NULL,
+    path TEXT NOT NULL, 
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+    metadata TEXT
+);
+```
 
-### undo_history
-- `id` INTEGER PRIMARY KEY
-- `action` TEXT
-- `original_path` TEXT
-- `target_path` TEXT
-- `timestamp` DATETIME
-- `data` BLOB (backup data if needed)
+### User Preferences
+```sql
+CREATE TABLE user_preferences (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+```
 
-### user_preferences
-- `key` TEXT PRIMARY KEY
-- `value` TEXT (JSON value)
+### Undo History
+```sql
+CREATE TABLE undo_history (
+    id INTEGER PRIMARY KEY,
+    action TEXT NOT NULL,
+    original_path TEXT NOT NULL,
+    target_path TEXT,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+    data BLOB
+);
+```
 
-## Development Notes
+## Security Features
 
-- Backend runs on port 8080
-- Frontend dev server runs on port 5173
-- SQLite database is created as `filemanager.db` in the backend directory
-- Trash folder is created as `~/.trash`
-- Activity logs track all file operations for audit purposes
+### Electron Security
+- ✅ **Context Isolation** enabled
+- ✅ **Node Integration** disabled in renderer
+- ✅ **Preload Script** with minimal API exposure
+- ✅ **Content Security Policy** configured
+
+### Backend Security
+- ✅ **Path Validation** prevents directory traversal
+- ✅ **Root Restriction** limits accessible directories
+- ✅ **Input Sanitization** validates all user inputs
+- ✅ **CORS Protection** restricts API access
 
 ## Troubleshooting
 
-1. **Backend not starting**: Ensure Go 1.21+ is installed and port 8080 is available
-2. **Frontend build errors**: Delete `node_modules` and run `npm install`
-3. **File permissions**: Ensure the app has necessary file system permissions
-4. **Database issues**: Delete `filemanager.db` to reset (will lose logs and preferences)
+### Common Issues
+
+**"Go not found" but app works**
+- This is normal! App uses Node.js mock backend
+- Install Go 1.21+ for full backend features
+- All core functionality works with mock backend
+
+**Electron app doesn't start**
+- Check that port 8080 isn't in use by another service
+- Ensure backend is running before starting Electron
+- Try `npm run dev:mock` then `npm run dev:frontend` separately
+
+**File operations fail**
+- Check that selected root folders are accessible
+- Ensure app has necessary file system permissions
+- Verify paths don't contain invalid characters
+
+**Database errors**
+- App creates database automatically on first run
+- Check for write permissions in app directory
+- SQLite database is created as `filemanager.db`
+
+### Getting Help
+
+1. Check the [Issues](https://github.com/your-repo/issues) section
+2. Ensure you have the latest version
+3. Try running with mock backend: `npm run dev:simple`
+4. Check the console for error messages
+
+## What's Next (AI Integration Ready)
+
+The application is architected for seamless AI integration:
+
+### Prepared Features
+- 🤖 **AI Suggestions Panel** - UI placeholder in right drawer
+- 📊 **Smart File Organization** - Category-based auto-sorting
+- 🔍 **Content Analysis** - File content understanding
+- 🏷️ **Auto Tagging** - Intelligent file labeling
+- 📝 **Bulk Operations** - AI-powered batch processing
+
+### Integration Points
+- REST API endpoints ready for AI services
+- Metadata storage in SQLite database
+- Real-time file watching for content analysis
+- Extensible component architecture
+
+## Tech Stack
+
+### Frontend
+- **Electron** 28+ - Desktop application framework
+- **React** 18+ - UI library with hooks
+- **TypeScript** 5+ - Type safety and developer experience
+- **Vite** 5+ - Fast development and building
+- **Tailwind CSS** 3+ - Utility-first styling
+- **shadcn/ui** - High-quality component library
+- **Zustand** 4+ - Lightweight state management
+- **Lucide React** - Beautiful icon set
+
+### Backend
+- **Go** 1.21+ - High-performance backend language
+- **Fiber** v2 - Express-inspired web framework
+- **SQLite** 3 - Embedded database
+- **fsnotify** - File system event notifications
+
+### Development Tools
+- **Concurrently** - Run multiple npm scripts
+- **ESLint** - Code linting and quality
+- **Prettier** - Code formatting
+- **electron-builder** - Application packaging
 
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+### Development Guidelines
+- Follow TypeScript best practices
+- Use semantic commit messages
+- Add tests for new features
+- Update documentation as needed
+- Follow the existing code style
 
 ## License
 
-MIT License - see LICENSE file for details
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- [Electron](https://electronjs.org/) - Cross-platform desktop apps
+- [React](https://react.dev/) - User interface library
+- [Go](https://golang.org/) - Backend programming language
+- [shadcn/ui](https://ui.shadcn.com/) - Component library
+- [Tailwind CSS](https://tailwindcss.com/) - CSS framework
+- [Zustand](https://github.com/pmndrs/zustand) - State management
+- [Lucide](https://lucide.dev/) - Icon library
+
+---
+
+**Built with ❤️ for modern file management**
+
+*Experience the power of Electron + Go for desktop applications*
