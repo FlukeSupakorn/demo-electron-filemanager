@@ -1,0 +1,8 @@
+{
+  "name": "demo-electron-filemanager", 
+  "scripts": {
+    "dev:mock": "node mock-backend/server.js",
+    "dev:frontend": "npx electron-vite dev",
+    "dev:simple": "concurrently \"npm run dev:mock\" \"npm run dev:frontend\""
+  }
+}
